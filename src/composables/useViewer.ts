@@ -13,12 +13,15 @@ export type TextureSlot = 'map' | 'normalMap' | 'roughnessMap' | 'emissiveMap'
 
 export const DEFAULTS = {
   env: 0.3,
-  ambient: 0.85,
+  ambient: 1,
   envRot: 0,
   key: 2,
   az: 45,
   el: 55,
-  blur: 0.05,
+  blur: 0.69,
+  bgMode: 'env' as 'color' | 'env',
+  bg: '#bdbdbd',
+  grid: true,
   shadow: true,
   shadowOpacity: 0.5,
 }
@@ -110,9 +113,6 @@ function textureToThumb(tex: THREE.Texture | null | undefined): string | null {
 export function useViewer(canvas: Ref<HTMLCanvasElement | null>) {
   const settings = reactive<Settings>({
     ...DEFAULTS,
-    bgMode: 'env',
-    bg: '#6b6b7b',
-    grid: false,
     renderMode: 'full',
   })
 
