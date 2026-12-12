@@ -11,6 +11,7 @@ const base = process.env.VITE_BASE || (process.env.VERCEL_ENV === 'production' &
 
 export default defineConfig({
   base,
+  assetsInclude: ['**/*.exr', '**/*.hdr'],
   plugins: [vue()],
   resolve: {
     alias: {

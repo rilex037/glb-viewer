@@ -6,6 +6,7 @@ import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import skyUrl from '../assets/sky.exr?url'
 
 export type RenderMode = 'full' | 'matcap' | 'wireframe'
 export type TextureSlot = 'map' | 'normalMap' | 'roughnessMap' | 'emissiveMap'
@@ -191,8 +192,7 @@ export function useViewer(canvas: Ref<HTMLCanvasElement | null>) {
 
   async function loadDefaultSky() {
     try {
-      const url = new URL('./sky.exr', window.location.href).href
-      const tex = await exrLoader.loadAsync(url)
+      const tex = await exrLoader.loadAsync(skyUrl)
       setEquirectEnv(tex)
     } catch {
       // keep RoomEnvironment fallback if sky.exr is unavailable
