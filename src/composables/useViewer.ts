@@ -12,7 +12,7 @@ export type TextureSlot = 'map' | 'normalMap' | 'roughnessMap' | 'emissiveMap'
 
 export const DEFAULTS = {
   env: 0.3,
-  ambient: 1,
+  ambient: 0.85,
   envRot: 0,
   key: 2,
   az: 45,
@@ -191,7 +191,7 @@ export function useViewer(canvas: Ref<HTMLCanvasElement | null>) {
 
   async function loadDefaultSky() {
     try {
-      const url = `${import.meta.env.BASE_URL}sky.exr`
+      const url = new URL('./sky.exr', window.location.href).href
       const tex = await exrLoader.loadAsync(url)
       setEquirectEnv(tex)
     } catch {
