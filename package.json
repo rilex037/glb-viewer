@@ -1,7 +1,7 @@
 {
   "name": "glb-viewer",
-  "private": true,
-  "version": "0.1.0",
+  "private": false,
+  "version": "0.2.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
