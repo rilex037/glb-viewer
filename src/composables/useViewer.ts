@@ -12,15 +12,15 @@ export type RenderMode = 'full' | 'matcap' | 'wireframe'
 export type TextureSlot = 'map' | 'normalMap' | 'roughnessMap' | 'emissiveMap'
 
 export const DEFAULTS = {
-  env: 0.3,
-  ambient: 1,
+  env: 0.2,
+  ambient: 0.6,
   envRot: 0,
   key: 2,
   az: 45,
   el: 55,
   blur: 0.69,
   bgMode: 'env' as 'color' | 'env',
-  bg: '#bdbdbd',
+  bg: '#757575',
   grid: true,
   shadow: true,
   shadowOpacity: 0.5,
